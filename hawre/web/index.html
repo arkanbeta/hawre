@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174C3C">
+  <meta name="author" content="ArkanBeta">
+  <meta name="description" content="هاوڕێ؛ یارییەکی کوردی بۆ ئەوەی زیاتر یەکتر بناسین. پرسیار هەڵبژێرە و لەگەڵ هاوڕێکانت یاری بکە.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>هاوڕێ — هەر پرسیارێک، گفتوگۆیەک</title>
+  <link rel="icon" href="./assets/mark-dialogue.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">بڕۆ بۆ ناوەڕۆک</a>
+  <div class="woven-edge" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="هاوڕێ — ماڵەوە">
+      <img src="./assets/mark-dialogue.svg" alt="" width="44" height="44">
+      <span>هاوڕێ</span>
+    </a>
+    <nav aria-label="ڕێنیشاندەری سەرەکی">
+      <a href="#home" data-nav="home">ماڵەوە</a>
+      <button type="button" class="nav-help" data-action="help">چۆن یاری بکەم؟</button>
+    </nav>
+    <button type="button" class="prototype-label" data-action="dashboard">یارییەکانم</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript><section class="empty-state"><h1>بەخێربێیت بۆ هاوڕێ</h1><p>تکایە جاڤاسکریپت چالاک بکە بۆ ئەوەی بتوانیت یاری بکەیت.</p></section></noscript>
+    <div id="app"><div class="initial-loading" role="status">هاوڕێ ئامادە دەبێت…</div></div>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="#home">هاوڕێ</a>
+    <div><button type="button" data-action="privacy">تایبەتمەندی</button><button type="button" data-action="help">ڕێنمایی</button><span class="creator-credit"><bdi>ArkanBeta</bdi></span></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <dialog id="info-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

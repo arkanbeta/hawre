@@ -1,0 +1,424 @@
+{
+  "checked_on": "2026-10-11",
+  "sources": [
+    {
+      "id": "REF01",
+      "title": "Don't Block Me",
+      "publisher": "YouTest",
+      "url": "https://block.youtest.me/",
+      "kind": "competitor_ui",
+      "scope": "Public interface inspected with one fictional quiz; not a security audit."
+    },
+    {
+      "id": "REF02",
+      "title": "Contact Us",
+      "publisher": "YouTest",
+      "url": "https://block.youtest.me/contact",
+      "kind": "competitor_policy",
+      "scope": "Operator's statements about user names, answers, identity and link deletion; not independently verified implementation."
+    },
+    {
+      "id": "CUL01",
+      "title": "Erbil Citadel",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1437/",
+      "kind": "heritage_record",
+      "scope": "Erbil location, archaeological tell and 2014 inscription."
+    },
+    {
+      "id": "CUL02",
+      "title": "Slemani",
+      "publisher": "UNESCO Creative Cities Network",
+      "url": "https://www.unesco.org/en/creative-cities/slemani",
+      "kind": "cultural_institution",
+      "scope": "Literature designation, 2019 membership and Galawezh literary festival. Population and promotional claims are not reused."
+    },
+    {
+      "id": "CUL03",
+      "title": "Diyarbakır Fortress and Hevsel Gardens Cultural Landscape",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1488/",
+      "kind": "heritage_record",
+      "scope": "Tigris setting, gardens and 2015 inscription; not an assertion of exclusive cultural ownership."
+    },
+    {
+      "id": "CUL04",
+      "title": "Cultural Landscape of Hawraman/Uramanat",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1647",
+      "kind": "heritage_record",
+      "scope": "Zagros setting, tiered villages, 2021 inscription. Source has inconsistent village counts, so no count question is included."
+    },
+    {
+      "id": "CUL05",
+      "title": "Sanandaj",
+      "publisher": "UNESCO Creative Cities Network",
+      "url": "https://www.unesco.org/en/creative-cities/sanandaj?hub=80094",
+      "kind": "cultural_institution",
+      "scope": "Music designation and Daf heritage; Senne/Sanandaj naming requires Kurdish editorial review."
+    },
+    {
+      "id": "CUL06",
+      "title": "International Day of Nowruz",
+      "publisher": "UNESCO",
+      "url": "https://www.unesco.org/en/days/nowruz",
+      "kind": "international_observance",
+      "scope": "21 March international observance, spring and meaning of the name. Does not imply every astronomical equinox is March 21 or exclusive Kurdish ownership."
+    },
+    {
+      "id": "CUL07",
+      "title": "Bulletin 410, May 2019: Publications / Kurd'INALCO",
+      "publisher": "Kurdish Institute of Paris",
+      "url": "https://www.institutkurde.org/en/publications/bulletins/410.html",
+      "kind": "cultural_institution",
+      "scope": "Use only the publications section: Hawar, Damascus, 15 May 1932, Celadet Elî Bedirxan; Kurdistan newspaper in Cairo in 1898. Political reporting is not used in the game."
+    },
+    {
+      "id": "CUL08",
+      "title": "The Kurdish Language and Literature",
+      "publisher": "Kurdish Institute of Paris; Joyce Blau",
+      "url": "https://www.institutkurde.org/en/language/",
+      "kind": "scholarly_overview",
+      "scope": "Historical literary and language facts only: Indo-European family and Ehmedê Xanî's Mem û Zîn. Old population and present-tense political claims are not reused."
+    },
+    {
+      "id": "CUL09",
+      "title": "Cigerxwîn, poet",
+      "publisher": "New York Kurdish Cultural Center",
+      "url": "https://nykcc.org/cigerxwin-poet/",
+      "kind": "cultural_institution",
+      "scope": "Poet, Kurmanji writing, connection to Qamişlo and Amûdê. Biographical dates with differing accounts are excluded."
+    },
+    {
+      "id": "CUL10",
+      "title": "Geçmiş Gelecektir programı ekibi tarihi mekanları gezdi",
+      "publisher": "Diyarbakır Metropolitan Municipality",
+      "url": "https://www.diyarbakir.bel.tr/haberler/gezi-7",
+      "kind": "municipal_cultural_record",
+      "scope": "Dengbêj performance and oral heritage in Amed/Diyarbakır; used for cultural context, not tourist operating hours."
+    },
+    {
+      "id": "CUL11",
+      "title": "FAQs: Tourism in Kurdistan",
+      "publisher": "KRG Representation in Austria",
+      "url": "https://austria.gov.krd/en/tourism-in-kurdistan/",
+      "kind": "regional_cultural_context",
+      "scope": "Tea and food examples only. The 2019 page is not used for current prices, transport, security, population or superlative heritage claims."
+    },
+    {
+      "id": "CUL12",
+      "title": "Language and Culture Courses",
+      "publisher": "Kurdish Institute of Paris",
+      "url": "https://www.institutkurde.org/en/courses/",
+      "kind": "institution_programme",
+      "scope": "Diaspora institution offering Sorani and Kurmanji courses. No price or timetable question."
+    },
+    {
+      "id": "SEC01",
+      "title": "Application Security Verification Standard",
+      "publisher": "OWASP",
+      "url": "https://owasp.org/projects/asvs",
+      "kind": "security_standard",
+      "scope": "ASVS 5.0.0 is a verification reference; this project is not certified or audited."
+    },
+    {
+      "id": "SEC02",
+      "title": "API1:2023 Broken Object Level Authorization",
+      "publisher": "OWASP",
+      "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "kind": "security_guidance",
+      "scope": "Ownership and object authorization requirements."
+    },
+    {
+      "id": "SEC03",
+      "title": "API3:2023 Broken Object Property Level Authorization",
+      "publisher": "OWASP",
+      "url": "https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+      "kind": "security_guidance",
+      "scope": "Minimal response fields and prevention of answer-key exposure or mass assignment."
+    },
+    {
+      "id": "TEC01",
+      "title": "How to think about data security in Next.js",
+      "publisher": "Next.js",
+      "url": "https://nextjs.org/docs/app/guides/data-security",
+      "kind": "official_technical_documentation",
+      "scope": "Server-only data access, authorization and minimal DTOs; no framework version selected yet."
+    },
+    {
+      "id": "UX01",
+      "title": "Structural markup and right-to-left text in HTML",
+      "publisher": "W3C Internationalization",
+      "url": "https://www.w3.org/International/questions/qa-html-dir",
+      "kind": "official_technical_guidance",
+      "scope": "HTML dir attribute, dynamic text direction and logical CSS properties."
+    },
+    {
+      "id": "UX02",
+      "title": "Web Content Accessibility Guidelines 2.2",
+      "publisher": "W3C",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "kind": "accessibility_standard",
+      "scope": "WCAG 2.2 AA target. Product target sizes are 44 px; this is stricter than the AA 24 px minimum with exceptions."
+    },
+    {
+      "id": "REF03",
+      "title": "Friendship Quiz Questions: 25 Fun Questions to Ask Your Friends",
+      "publisher": "BuddyMeter",
+      "url": "https://buddymeter.com/friendship-quiz-questions.html",
+      "kind": "primary_product_reference",
+      "checked_on": "2026-10-12",
+      "scope": "Reference for short personal quizzes mixing favorites and recognizable everyday habits. Format inspiration only; not evidence for any preference or copied Kurdish wording."
+    },
+    {
+      "id": "REF04",
+      "title": "This or That Quiz",
+      "publisher": "MateQuiz",
+      "url": "https://www.matequiz.com/this-or-that/index.html",
+      "kind": "primary_product_reference",
+      "checked_on": "2026-10-12",
+      "scope": "Reference for two-choice personal preference questions and create/share/play flow. Conflicting page-level question counts were not adopted."
+    },
+    {
+      "id": "REF05",
+      "title": "Friendship Quiz Questions and Answers",
+      "publisher": "FriendQuiz",
+      "url": "https://friendquiz.org/friendship-quiz-questions-and-answers",
+      "kind": "primary_product_reference",
+      "checked_on": "2026-10-12",
+      "scope": "Reference for matching a creator-selected answer, everyday habit prompts and plausible distinct choices. Not a security audit or evidence of product efficacy."
+    },
+    {
+      "id": "USR_S01",
+      "title": "YouTest — Don’t Block Me",
+      "publisher": "YouTest",
+      "url": "https://block.youtest.me/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "تەنها سەردێڕ و «loading...» لە دەرخستنی دەقیدا بینرا؛ هیچ پرسیارێکی یاری نەبینرا. سەرچاوەی هیچ پرسیارێکی بانکەکە نییە.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S02",
+      "title": "BuddyMeter — پەڕەی سەرەکی",
+      "publisher": "BuddyMeter",
+      "url": "https://buddymeter.com/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "ڕێنماییی وەڵامدانەوەی دروستکەر، بەشکردنی بەستەر و خەمڵاندنی هاوڕێ بینرا؛ فۆڕم و دۆخی بارکردن هەبوون. بانکی تەواوی ناو یاری نەبینرا.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S03",
+      "title": "BuddyMeter — Friendship Quiz Questions – 25 Ideas for Your Quiz",
+      "publisher": "BuddyMeter",
+      "url": "https://buddymeter.com/friendship-quiz-questions.html",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "لیستی 25 پرسیار بینرا؛ لەوانە ئیمۆجیی زۆر بەکارهاتوو، ڕووتینی بەیانی و خواردنی دڵخواز. زۆربەی بابەتە گشتییەکان و زانیارییە تایبەتەکان وەرنەگیران.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S04",
+      "title": "MateQuiz — پەڕەی سەرەکی",
+      "publisher": "MateQuiz",
+      "url": "https://www.matequiz.com/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "وەسفی وەڵامدانەوە، بەستەر و بەراوردی ئەنجام بینرا؛ دەقی پرسیارەکانی ناو یاری دەرنەکەوت. تەنها بۆ ناسینی شێواز بەکار هات.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S05",
+      "title": "MateQuiz — This or That",
+      "publisher": "MateQuiz",
+      "url": "https://www.matequiz.com/this-or-that/index.html",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "شێوازی هەڵبژاردنی نێوان دوو شت و گۆڕینی پرسیار باس کرا. ژمارەی 12 و 9 لە هەمان پەڕەدا هەبوو؛ ژمارەی یاری پشتڕاست نەکرایەوە. نموونەی پرسیاری ناو یاری نەبینرا.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S06",
+      "title": "MateQuiz — Enter your name",
+      "publisher": "MateQuiz",
+      "url": "https://www.matequiz.com/this-or-that/name.html",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "بەستەری دروستکردن پەڕەی ناو و دوگمەی NEXTی کردەوە. هیچ ناوێک نەنێردرا و هیچ پرسیارێک لەم پەڕەیەدا نەبینرا.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S07",
+      "title": "Bestie Quiz — پەڕەی سەرەکی",
+      "publisher": "Bestie Quiz",
+      "url": "https://bestiequiz.com/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "فۆڕمی دەستپێکردن و دەقی گشتی بینرا؛ نموونەی خواردنی دڵخواز، چای یان قاوە و ئیمۆجی هەبوو. دۆخی ناوخۆی دروستکردنی یاری تاقی نەکرایەوە.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S08",
+      "title": "Bestie Quiz — Best Friend Quiz",
+      "publisher": "Bestie Quiz",
+      "url": "https://bestiequiz.com/best-friend-quiz/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "لیستی ئاستە جیاوازەکانی پرسیار بینرا؛ لەوانە بەیانی یان شەو، فیلمی دووبارەبینراو و شوێنی دانیشتن. بانگەشەکانی هەڵسەنگاندنی هاوڕێیەتی وەرنەگیران.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S09",
+      "title": "FriendQuiz — پەڕەی سەرەکی",
+      "publisher": "FriendQuiz",
+      "url": "https://www.friendquiz.org/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "ڕێڕەوی دروستکردن، بەستەر و نمرە بینرا، لەگەڵ بەستەری لیستەکانی پرسیار. نموونە گشتییەکانی پەڕە بە بانکێکی تەواوی ناو یاری دانەنران.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S10",
+      "title": "FriendQuiz — Friendship Quiz Questions and Answers",
+      "publisher": "FriendQuiz",
+      "url": "https://friendquiz.org/friendship-quiz-questions-and-answers",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "پرسیاری مینیو، شوێنی دانیشتنی کافێ و وێنەی بەکۆمەڵ بینرا. نموونەکان جیاوازیی وەڵامی دروستکەر و هەڵبژاردەی باو ڕوون دەکەنەوە؛ وەڵامە نموونەییەکان وەرنەگیران.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S11",
+      "title": "FriendQuiz — Friendship Test Questions",
+      "publisher": "FriendQuiz",
+      "url": "https://friendquiz.org/friendship-test-questions",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "پرسیاری سەرنجدان، قسەکردن و پشتگیری بینرا. هەندێکیان بەرەو بەڵێن و متمانە دەچوون؛ ئەم جۆرە حوکمدانانە بۆ بانکەکە هەڵنەبژێردران.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S12",
+      "title": "Don’t Dare Me — پەڕەی سەرەکی",
+      "publisher": "Don’t Dare Me",
+      "url": "https://quiz.quotedtale.com/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "وەسفی وەڵامدانەوەی دروستکەر و خەمڵاندنی هاوڕێ و بەستەری لیستی پرسیار بینرا. ژمارەی 75 لە وەسفدا هەبوو، بەڵام هەموو ئەو پرسیارانە لێرە نەبینران.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S13",
+      "title": "Don’t Dare Me — Friendship Quiz Questions and Answers",
+      "publisher": "Don’t Dare Me",
+      "url": "https://quiz.quotedtale.com/friendship-quiz-questions",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "بەستەری گشتیی لیستەکە کرایەوە؛ لە دەرخستنی دواییدا تەنها حەوت نموونە دیار بوون، لەوانە کەناری دەریا یان شاخ. بانکی تەواوی 75+ پرسیار پشتڕاست نەکرایەوە.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S14",
+      "title": "QuizTest — Dare Quiz for Friends",
+      "publisher": "QuizTest",
+      "url": "https://play.quiztest.one/en",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "وەسفی «this or that»، بەستەر و خەمڵاندنی هاوڕێ بینرا. دەقی پرسیارەکانی ناو یاری دەرنەکەوت؛ هەروەها دەقی بەردەستنەبوونی چوونەژوورەوەی Google هەبوو. چوونەژوورەوە تاقی نەکرایەوە.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S15",
+      "title": "Best Friends Quiz — پەڕەی سەرەکی",
+      "publisher": "Best Friends Quiz",
+      "url": "https://bestfriendsquiz.app/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "ڕێنماییی شێوازەکە و نموونەی گشتیی ڕەنگی دڵخواز و ترس بینرا. دەقی بانکەکە و هەڵبژاردەکانی ناو یاری نەبینران؛ هیچ بیرۆکەیەکی ورد بەو بانکە نەبەستراوەتەوە.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S16",
+      "title": "IkhtibarSadaqa — پەڕەی سەرەکی",
+      "publisher": "IkhtibarSadaqa",
+      "url": "https://ikhtibarsadaqa.com/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "پرسیارە ئامادەکان و 20 پێشنیاری جێگرەوە بە عەرەبی بینران؛ لەوانە یەکەم کار دوای هەستان. لە نموونەی گۆرانیدا پرسیارەکە گۆرانی دەخواست، بەڵام هەڵبژاردەکان جۆری مۆسیقا بوون؛ ئەم ناگونجانییە وەرنەگیرا.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S17",
+      "title": "Meen Ya3rafni — پەڕەی سەرەکی",
+      "publisher": "Meen Ya3rafni",
+      "url": "https://meenya3rafni.com/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "وەسفی گەشت، جانتا، پۆشاک، خواردن و ژیانی ڕۆژانە بینرا. ئەمە وەسفی بابەتەکانە، نەک بینینی 200 پرسیاری بانگەشەکراو.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S18",
+      "title": "Meen Ya3rafni — ڕێبەری چالاکییەکان",
+      "publisher": "Meen Ya3rafni",
+      "url": "https://meenya3rafni.com/guides",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "تەنها ناونیشان و پوختەی سێ ڕێبەر بینرا؛ ناوەڕۆکی ئەو سێ وتارانە نەکرایەوە. سەرچاوەی پرسیاری دیاریکراو نییە.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S19",
+      "title": "AhaSlides — Best Friend Quiz، وەشانی عەرەبی",
+      "publisher": "AhaSlides",
+      "url": "https://ahaslides.com/ar/blog/best-friend-quiz/",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "لە دەقی دواییدا جووتەی شیرین/سوێر و پرسیاری پاشبنەمای شاشە بینران. دەرخستنەکان سەردێڕ و ژمارەی جیاوازیان هەبوو؛ تەنها ئەو ناوەڕۆکەی خوێندرایەوە بەکار هات، نەک بانگەشەی ژمارە یان کاریگەریی دەروونی.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S20",
+      "title": "Rikaido Me — Food",
+      "publisher": "Rikaido Me",
+      "url": "https://rikaidome.com/play/food",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "نموونەی سەهۆڵ و توندیی خواردن، و باسی دوا پارچەی هاوبەش بینران؛ بانکی تەواو نەبینرا.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    },
+    {
+      "id": "USR_S21",
+      "title": "Unwrapio — بەستەری Funny How Well Do You Know Me Questions",
+      "publisher": "Unwrapio",
+      "url": "https://unwrapio.com/blog/funny-how-well-do-you-know-me-questions",
+      "kind": "user_supplied_research",
+      "supplied_checked_on": "2026-10-12",
+      "scope": "لە ئەنجامی گەڕانەوە بەستەرەکە کرایەوە، بەڵام هیچ دەقی وتارەکە دەرنەکەوت. هیچ پرسیارێک بە پشتبەستن بە پوختەی گەڕان لێوە وەرنەگیرا.",
+      "provenance": "content/imports/2026-10-13-user-selected.md",
+      "verification_note": "Observation reported in the supplied research file; not independently revisited during this import."
+    }
+  ],
+  "updated_on": "2026-10-12"
+}

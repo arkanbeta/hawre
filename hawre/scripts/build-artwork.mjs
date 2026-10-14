@@ -1,0 +1,57 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+// Original code-native vector scenes, using the homepage's palette and woven
+// motif. No answer text, ranking, selected state or personal data enters an image.
+const destination = new URL('../public/assets/questions/', import.meta.url);
+mkdirSync(destination, { recursive: true });
+const C={green:'#174C3C',sage:'#90AA91',pale:'#E8EBD9',cream:'#FAF7EF',gold:'#D5A434',sand:'#F2D99C',red:'#8F3344',rose:'#BB7279',ink:'#344B3C'};
+const path=(d,fill=C.green,extra='')=>`<path d="${d}" fill="${fill}" ${extra}/>`;
+const line=(d,color=C.green,width=3)=>path(d,'none',`stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"`);
+const circle=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const ellipse=(x,y,rx,ry,fill)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
+const rect=(x,y,w,h,r,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
+const group=(body,x=0,y=0,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${body}</g>`;
+const sparkle=(x,y)=>line(`M${x} ${y-7}v14M${x-7} ${y}h14`,C.red,2);
+const cup=()=>line('M52 19h10c20 0 19 29 0 29H52',C.gold,6)+path('M3 10h52v44c0 25-52 25-52 0Z',C.sand)+ellipse(29,11,26,6,C.gold)+ellipse(29,11,21,4,'#9F612E')+line('M16 -5c-12-15 12-17 0-32M37 -5c-12-15 12-17 0-32',C.sage,3);
+const phone=()=>rect(0,0,74,132,12,C.green)+rect(6,7,62,115,7,C.cream)+rect(23,5,28,6,3,C.green)+circle(37,127,2,C.sand);
+const mountains=()=>path('M0 78 44 20 69 51 103 0 168 82Z',C.sage)+path('m83 27 20-27 25 34-21-8-8 10-7-13Z',C.cream);
+const person=(color=C.red)=>circle(32,22,16,C.sand)+path('M16 19c-4-26 35-28 34 2-11-9-16-2-34-2Z',C.green)+path('M2 91V62c0-35 61-35 61 0v29Z',color)+line('M18 91V65M47 91V65',C.cream,2);
+const note=()=>line('M14 50V10l37-8v39M14 22l37-8',C.green,5)+ellipse(7,50,10,7,C.red)+ellipse(44,42,10,7,C.red);
+const plant=()=>line('M18 75V20',C.green,3)+path('M18 51C-13 47-1 17 18 35ZM18 39c28-3 33-30 2-23Z',C.sage)+path('m0 69 36 0-6 28H6Z',C.red);
+const rug=()=>path('m59 173 234-7 19 31-241 11Z',C.red)+line('M77 192 90 180 103 191 117 179 131 190 146 178 160 189 174 177 188 188 202 176 216 187 230 175 244 186 258 174 272 185 287 175',C.sand,2);
+const background=(scene)=>path('M46 57c28-43 123-45 173-24 68-22 109 35 98 84 15 42-22 86-87 82-78 28-176 1-191-41-14-38-13-69 7-101Z',C.pale)+(['sleep','morning'].includes(scene)?'':circle(284,47,19,C.gold))+line('M36 157c68-24 171-28 284-1',C.sage,2)+sparkle(55,66)+sparkle(312,123)+ellipse(181,198,123,14,'#174C3C10');
+
+const scenes={};
+scenes.meal=rug()+ellipse(181,160,84,32,C.sand)+ellipse(181,151,76,34,C.cream)+ellipse(181,151,54,22,C.pale)+path('M145 148c0-28 57-29 65 0Z',C.sand)+[136,151,220,233].map((x,i)=>circle(x,155+(i%2)*9,8,i%2?C.sage:C.red)).join('')+line('M81 90v70M71 90v23q10 15 20 0V90M271 92v70M263 92q-10 29 8 34',C.green,4);
+scenes.voice=group(phone(),111,34,1.05)+rect(199,72,67,57,13,C.red)+path('m210 122-7 17 24-13',C.red)+[15,28,42,25,11].map((h,i)=>line(`M${211+i*10} ${101-h/2}v${h}`,C.cream,4)).join('')+circle(149,107,25,C.pale)+rect(141,86,16,30,8,C.gold)+line('M135 104c0 24 29 24 29 0M149 121v10M140 132h18',C.green,3);
+scenes.cafe=group(plant(),66,99,.75)+rect(112,26,112,92,46,C.green)+rect(118,32,100,80,39,C.cream)+group(mountains(),119,49,.57)+line('M168 32v78M118 74h100',C.green,3)+ellipse(192,137,58,10,C.sand)+line('M192 146v49M163 195h58M121 125v46h-24v-33M98 171v25M119 171v25M264 123v48h-24v-33M242 171v25M263 171v25',C.green,4)+group(cup(),174,113,.43);
+scenes.laughter=group(person(C.green),100,89,.9)+group(person(C.red),211,81,.9)+rect(141,29,74,57,21,C.sand)+path('m150 80-9 15 27-9',C.sand)+line('M157 53q7-9 14 0M185 53q7-9 14 0M163 64q14 17 29 0',C.red,3)+sparkle(270,100);
+scenes.messages=group(phone(),128,32,1.12)+rect(73,69,91,49,15,C.red)+path('m145 112 9 14-30-11',C.red)+rect(187,120,89,42,13,C.sand)+path('m205 157-9 13 28-11',C.sand)+[95,118,141].map(x=>circle(x,94,4,C.cream)).join('')+line('M204 136h55M204 147h36',C.green,3);
+scenes.friends=rug()+group(person(C.red),91,64,1.02)+group(person(C.green),218,65,1.02)+ellipse(181,170,61,14,C.sand)+group(cup(),164,128,.55)+line('M155 143q27-22 63 0',C.sage,3)+rect(162,48,38,31,12,C.cream)+[173,181,189].map(x=>circle(x,63,2,C.red)).join('');
+scenes.music=path('M113 131V88c0-82 134-82 134 0v43',C.green)+path('M126 122V88c0-64 108-64 108 0v34',C.pale)+rect(106,96,31,65,13,C.red)+rect(224,96,31,65,13,C.red)+rect(127,104,13,49,6,C.sand)+rect(221,104,13,49,6,C.sand)+group(note(),153,101,.8)+line('M244 152q0 35-57 34',C.green,4)+rect(170,180,25,11,5,C.gold);
+scenes.wardrobe=rect(98,30,173,164,15,C.green)+rect(105,38,76,148,8,C.sage)+rect(187,38,76,148,8,C.cream)+circle(174,111,3,C.gold)+line('M113 65h62',C.green,3)+path('m143 70-19 16-12 30 14 7 5-14v64h29v-64l5 14 14-7-12-30-17-16Z',C.sand)+line('M212 86h31M212 110h31M212 134h31M212 158h31',C.sage,3)+group(plant(),60,129,.58);
+scenes.tea=rug()+group(cup(),140,99,1.15)+ellipse(174,187,76,9,C.sand)+ellipse(245,165,30,12,C.cream)+[231,246,259].map((x,i)=>circle(x,161+i%2*3,8,C.gold)+circle(x-2,159+i%2*3,1.4,C.red)).join('')+group(plant(),66,111,.65);
+scenes.phone=group(phone(),137,31,1.15)+group(mountains(),146,78,.42)+circle(184,78,13,C.gold)+line('M173 185q-50 34-71-5v-30',C.red,4)+rect(94,140,16,15,4,C.red)+line('M98 140v-8M106 140v-8',C.green,3)+sparkle(249,88);
+scenes.outing=group(mountains(),61,33,1.45)+path('M180 133c-37 22 40 39-1 69',C.cream,'stroke="#FAF7EF" stroke-width="15" stroke-linecap="round"')+line('M262 92v102',C.green,4)+path('m228 96 59 0 15 12-15 12h-59Z',C.red)+path('m252 128-16 12 16 12h47v-24Z',C.gold)+group(plant(),56,129,.55);
+scenes.photos=group(rect(0,0,100,113,6,C.sand)+rect(7,7,86,77,3,C.cream)+group(mountains(),9,34,.5)+circle(72,27,10,C.gold),91,64)+group(rect(0,0,106,119,6,C.cream)+rect(8,8,90,81,3,C.sage)+group(person(C.red),16,29,.58)+group(person(C.green),52,32,.58),180,45)+line('M205 151h45',C.sand,5)+sparkle(95,40);
+scenes.sleep=path('M261 35c-37 17-22 56 10 49-44 30-77-49-10-49Z',C.gold)+rect(79,97,210,65,18,C.green)+rect(75,132,216,52,12,C.red)+rect(91,96,84,39,13,C.cream)+rect(186,104,92,76,13,C.sage)+line('M199 148h67M199 158h67M199 168h67',C.cream,2)+line('M87 183v16M279 183v16',C.green,6)+sparkle(101,61);
+scenes.bread=rug()+ellipse(184,163,108,21,C.sand)+path('M100 152c-31-66 146-87 175-39 33 61-147 76-175 39Z',C.gold)+path('M106 145c5-36 77-66 136-41',C.sand)+line('m139 119 5 28M170 111l6 29M202 107l7 26M234 110l5 22',C.cream,6)+line('M160 79c-11-12 10-16 1-26M198 70c-11-12 10-16 1-26',C.sage,3);
+scenes.cinema=rect(67,38,233,141,15,C.green)+rect(76,47,215,120,8,C.cream)+group(mountains(),97,71,1)+circle(247,70,15,C.gold)+line('M137 195h91M182 179v16',C.green,5)+rect(61,125,71,61,7,C.red)+path('m64 138 10-15 13 11 13-14 14 13 14-10v15Z',C.sand)+[78,94,110].map(x=>circle(x,131,10,C.sand)).join('')+line('M82 153v22M104 153v22',C.cream,4);
+scenes.fries=rug()+ellipse(189,177,102,23,C.sand)+[0,1,2,3,4,5,6].map((i)=>rect(127+i*15,68+(i%3)*8,12,95,4,i%2?C.sand:C.gold,`transform="rotate(${(i-3)*3} ${127+i*15} 150)"`)).join('')+path('m114 119 123 0-14 64H129Z',C.red)+circle(177,150,15,C.sand)+path('m171 151 6-9 6 9-6 7Z',C.gold);
+scenes.plans=rect(102,42,159,148,16,C.cream,'stroke="#174C3C" stroke-width="3"')+path('M103 58q0-16 16-16h126q16 0 16 16v30H103Z',C.red)+line('M137 32v27M225 32v27',C.green,7)+[0,1,2].flatMap(row=>[0,1,2,3].map(col=>circle(128+col*34,110+row*29,6,(col+row)%3===0?C.gold:C.sage))).join('')+group(person(C.green),263,123,.7);
+scenes.bag=rect(110,68,143,120,23,C.red)+line('M147 70V48c0-29 70-29 70 0v22',C.green,6)+rect(125,118,113,54,12,C.rose)+line('M139 121h85',C.sand,3)+circle(216,125,4,C.gold)+rect(133,59,22,37,5,C.sand)+rect(215,59,22,37,5,C.sand)+group(plant(),62,122,.65);
+scenes.morning=circle(259,66,33,C.gold)+line('M259 20v-9M259 121v-9M213 66h-9M314 66h-9M225 32l-7-7M293 100l7 7',C.gold,3)+circle(161,129,59,C.green)+circle(161,129,49,C.cream)+line('M161 94v36l25 13M124 185l-8 12M198 185l8 12',C.green,5)+line('M139 129h2M182 129h2M160 151v2',C.gold,4)+path('m113 82 27-29c-23-17-48 10-27 29Zm70-29 27 29c22-19-6-46-27-29Z',C.red);
+scenes.games=rug()+path('M102 81c-30 10-37 81-16 92 17 8 34-24 51-21h84c19-3 35 29 50 21 23-12 14-84-18-93-48 4-101 5-151 1Z',C.green)+line('M119 103v39M100 122h39',C.sand,10)+circle(233,112,8,C.red)+circle(247,133,8,C.gold)+circle(219,137,8,C.sage)+line('M164 118h26',C.cream,3)+rect(252,36,41,41,8,C.cream)+[263,282].map(x=>circle(x,x===263?46:66,4,C.red)).join('');
+scenes.rain=path('M94 100c-33 0-29-48 5-44-1-42 62-46 69-8 33-17 63 8 46 31 26-5 35 25 11 30H94Z',C.sage)+[92,126,162,201].map((x,i)=>line(`M${x} ${112+i%2*9}l-8 16`,C.green,3)).join('')+path('M131 159c22-94 136-94 159 0-18-16-34-17-52 0-17-17-36-18-54 0-17-15-35-14-53 0Z',C.red)+line('M210 117v68q0 24 17 13',C.green,4)+line('M180 159q-1-57 30-57 29 0 28 57',C.rose,2);
+scenes.light=rect(151,104,60,72,10,C.sage)+path('M114 108 139 43h85l27 65Z',C.sand)+ellipse(182,106,68,11,C.gold)+line('M181 116v65M149 190h65',C.green,5)+circle(181,120,8,C.gold)+line('M102 123l-14 18M263 123l14 18M105 163l-19 7M258 163l18 7',C.gold,3)+group(plant(),76,125,.55);
+scenes.shoes=rug()+path('M91 140V91c0-11 32-11 35 2l27 30 86 24c31 9 34 42-5 42H109c-27 0-37-33-18-49Z',C.red)+path('M80 166c44 16 118 5 180 0v14c-15 16-156 16-172-1Z',C.cream)+line('m144 121-12 18M162 128l-12 18M182 133l-12 18M201 140l-10 15',C.sand,4)+line('M102 108v33',C.rose,5);
+scenes.kitchen=rect(86,106,190,79,12,C.green)+rect(91,100,184,13,4,C.sand)+ellipse(156,107,45,7,C.sage)+line('M149 98V65c0-32 36-32 36 0v9',C.green,7)+line('M185 82v10',C.gold,4)+circle(156,152,18,C.cream)+circle(214,152,18,C.cream)+line('M100 191h161',C.green,4)+group(cup(),227,88,.42)+circle(243,42,7,C.cream)+circle(259,61,4,C.cream);
+scenes.sandwich=rug()+path('M99 113c-13-57 149-59 165-6l-12 21-141 3Z',C.gold)+path('m104 117 21-9 21 13 20-12 23 12 19-11 22 12 21-14 12 13-13 28H115Z',C.sage)+path('m112 132 39-6 38 12 51-9 16 18-20 24H121Z',C.red)+path('M94 139 153 149l29 21 25-19 59-12-14 47H110Z',C.cream)+[124,150,179,207,235].map((x,i)=>line(`M${x} ${93+i%2*8}l6-4`,C.sand,3)).join('');
+scenes.scents=group(cup(),91,124,.9)+path('M204 172c-23-64 30-74 50-130 22 40 56 91 20 125-21 19-49 21-70 5Z',C.sage)+line('M227 181c-8-49 20-92 27-128M239 127l-15-20M244 111l21-12',C.green,3)+line('M172 100c-16-19 15-23 0-47M197 82c-14-15 14-24 0-37',C.gold,3)+ellipse(166,193,100,10,C.sand);
+scenes.shopping=rect(102,75,155,117,12,C.sand)+line('M137 79V53c0-36 82-36 82 0v26',C.green,6)+path('m102 93 77 47 78-47v73H102Z',C.gold)+path('m179 139-25 20 25 20 25-20Z',C.red)+group(plant(),63,124,.6)+sparkle(279,104);
+scenes.drink=ellipse(178,189,72,11,C.sand)+path('M137 61h86l-12 117c-3 17-63 17-66 0Z',C.cream,'stroke="#90AA91" stroke-width="2"')+path('m142 91 76 0-9 83c-3 14-59 14-62 0Z',C.sand)+ellipse(180,93,37,8,C.gold)+line('M187 127l27-92h29',C.red,6)+[155,181,171].map((x,i)=>rect(x,116+i*17,19,17,4,C.cream,`transform="rotate(${i*13-12} ${x} ${116+i*17})"`)).join('')+circle(154,72,4,C.cream)+circle(204,150,3,C.cream);
+
+for(const [name,body] of Object.entries(scenes)){
+  writeFileSync(new URL(`${name}.svg`,destination),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none">${background(name)}${body}</svg>\n`);
+}
+console.log(`Built ${Object.keys(scenes).length} original vector scenes.`);

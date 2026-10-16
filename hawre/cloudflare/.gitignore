@@ -1,0 +1,9 @@
+node_modules/
+.generated/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.log
+backups/

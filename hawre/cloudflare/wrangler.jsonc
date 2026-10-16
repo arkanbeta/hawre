@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hawre",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./.generated/public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ],
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hawre-db",
+      "database_id": "40d17988-88fc-48fe-a248-4a0f5d58dcca",
+      "migrations_dir": "../drizzle"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}

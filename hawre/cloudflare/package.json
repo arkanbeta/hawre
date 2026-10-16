@@ -1,0 +1,24 @@
+{
+  "name": "hawre-cloudflare",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "author": "ArkanBeta",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tooling.mjs build",
+    "check": "node tooling.mjs check",
+    "dev": "node tooling.mjs dev",
+    "login": "node tooling.mjs login",
+    "db:create": "node tooling.mjs db:create",
+    "configure": "node tooling.mjs configure",
+    "db:migrate": "node tooling.mjs db:migrate",
+    "deploy": "node tooling.mjs deploy",
+    "deploy:check": "node tooling.mjs deploy:check"
+  },
+  "devDependencies": {
+    "wrangler": "4.151.0"
+  }
+}

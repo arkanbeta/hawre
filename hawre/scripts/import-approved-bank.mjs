@@ -2,12 +2,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseApprovedBank } from './parse-approved-bank.mjs';
 import { OWNER_CORRECTION,applyOwnerCorrections } from './owner-corrections.mjs';
+import { readOwnerTextEdits,applyOwnerTextEdits } from './owner-text-edits.mjs';
 
 const root = new URL('../', import.meta.url);
 const sourcePath = 'content/imports/2026-10-13-user-selected.md';
 const raw = readFileSync(new URL(sourcePath, root), 'utf8');
 const { questions: selected, normalized } = parseApprovedBank(raw);
 applyOwnerCorrections(selected);
+const ownerEdits=readOwnerTextEdits(root);
+applyOwnerTextEdits(selected,ownerEdits);
 if (selected.length !== 58 || !raw.includes('okey chat now use exactly') || !raw.includes('these questions this questions were verifyed by me')) {
   throw new Error('This import requires the exact owner-approved selection');
 }
@@ -27,9 +30,9 @@ const categoryFor = number => {
 };
 const bank = {
   schema_version: '1.0.0',
-  content_version: '0.4.1',
+  content_version: ownerEdits.content_version,
   locale: 'ckb', direction: 'rtl', status: 'owner_approved',
-  generated_on: '2026-10-14',
+  generated_on: ownerEdits.reviewed_on || '2026-10-14',
   approval: {
     reviewer: 'project_owner', reviewed_on: '2026-10-13',
     review_scope: 'owner_verified_selection_and_wording',
@@ -37,11 +40,12 @@ const bank = {
     source_sha256: createHash('sha256').update(raw).digest('hex'),
     instruction: 'okey chat now use exactly',
     confirmation: 'these questions this questions were verifyed by me',
-    corrections:[OWNER_CORRECTION],
+    corrections:[OWNER_CORRECTION,...ownerEdits.edits],
+    owner_text_edits_file:'content/owner-text-edits.json',
   },
   notes: [
     'Only the 58 questions present in the owner-edited upload are active. Its older 100-item/pending-approval boilerplate is historical.',
-    'Creator prompts, friend prompts, choice IDs and order are preserved. The owner-approved P151 option b cup wording correction is recorded in approval.corrections; other text differs only by removed Markdown escaping, HTML space entities and surrounding whitespace.',
+    'Creator prompts, friend prompts, choice IDs and order are preserved. Owner wording corrections are recorded in approval.corrections and content/owner-text-edits.json; the original approved upload is kept unchanged.',
     'HQR source identifiers remain in editorial metadata. P101–P200 map to HQR001–HQR100 with the exact same gaps; previous production IDs are not reused.',
     'The owner explicitly verified this selection. This records owner approval, not independent professional linguistic certification or approval of every interface string.',
     'Categories are private-to-the-editorial-workflow mixing tags, not player controls. These personal preferences have no universal answer key.',
@@ -84,4 +88,4 @@ for (const row of sourceRows) {
 }
 writeFileSync(new URL('content/questions.ckb.json', root), JSON.stringify(bank, null, 2) + '\n');
 writeFileSync(registryPath, JSON.stringify(registry, null, 2) + '\n');
-console.log(`Imported ${bank.questions.length} owner-selected questions with the recorded cup correction and ${sourceRows.length} supplied research records.`);
+console.log(`Imported ${bank.questions.length} owner-selected questions with the recorded owner wording corrections and ${sourceRows.length} supplied research records.`);

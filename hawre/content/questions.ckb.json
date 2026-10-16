@@ -24,11 +24,12 @@
         "reviewer": "project_owner",
         "reason": "Owner requested cup wording instead of mug in the homepage sample and question."
       }
-    ]
+    ],
+    "owner_text_edits_file": "content/owner-text-edits.json"
   },
   "notes": [
     "Only the 58 questions present in the owner-edited upload are active. Its older 100-item/pending-approval boilerplate is historical.",
-    "Creator prompts, friend prompts, choice IDs and order are preserved. The owner-approved P151 option b cup wording correction is recorded in approval.corrections; other text differs only by removed Markdown escaping, HTML space entities and surrounding whitespace.",
+    "Question identity and option order are preserved. Owner wording corrections are recorded in approval.corrections and content/owner-text-edits.json; the original approved upload remains unchanged.",
     "HQR source identifiers remain in editorial metadata. P101–P200 map to HQR001–HQR100 with the exact same gaps; previous production IDs are not reused.",
     "The owner explicitly verified this selection. This records owner approval, not independent professional linguistic certification or approval of every interface string.",
     "Categories are private-to-the-editorial-workflow mixing tags, not player controls. These personal preferences have no universal answer key.",

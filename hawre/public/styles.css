@@ -58,3 +58,26 @@ button.answer-option.is-incorrect .answer-marker{color:var(--rose)}
 .invitation-actions{display:grid;gap:10px}
 
 .setup-workspace{max-width:680px}
+
+/* Hawre owner styling 2026-10-16 */
+.hero h1 .hero-highlight::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: .03em;
+  height: clamp(3px, .07em, 5px);
+  background: var(--rose);
+  border-radius: 50%;
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+.site-footer .creator-contact {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-footer .creator-contact:hover { opacity: .85; }
+/* End Hawre owner styling */
